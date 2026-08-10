@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thai Baht Breakdown</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f4ef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(62, 39, 35, 0.1);
+            width: 320px;
+            text-align: center;
+        }
+        h2 { color: #3e2723; margin-top: 0; }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border: 1px solid #d7ccc8;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #6d4c41;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background: #5d4037; }
+        .res {
+            margin-top: 15px;
+            background: #efebe9;
+            padding: 12px;
+            border: 1px solid #d7ccc8;
+            border-radius: 4px;
+            font-size: 14px;
+            word-wrap: break-word;
+            text-align: left;
+            color: #3e2723;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>THB Money Splitter</h2>
+        <input type="number" id="money" placeholder="Enter amount (e.g. 1278)">
+        <button onclick="splitMoney()">Calculate</button>
+        <div id="result" class="res" style="display:none;"></div>
+    </div>
+
+    <script>
+        function splitMoney() {
+            let val = parseInt(document.getElementById('money').value);
+            let res = document.getElementById('result');
+
+            if (isNaN(val) || val <= 0) {
+                res.style.display = "block";
+                res.innerText = "Please enter a valid amount.";
+                return;
+            }
+
+            const notes = [1000, 500, 100, 50, 20, 10, 5, 2, 1];
+            let list = [];
+            let temp = val;
+
+            for (let n of notes) {
+                while (temp >= n) {
+                    list.push(n);
+                    temp -= n;
+                }
+            }
+
+            res.style.display = "block";
+            res.innerHTML = "<strong>Result:</strong><br>" + list.join(' + ');
+        }
+    </script>
+
+</body>
+</html>

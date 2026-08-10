@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distance to Snack Unit Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f4ef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(62, 39, 35, 0.1);
+            width: 320px;
+            text-align: center;
+        }
+        h2 { color: #3e2723; margin-bottom: 10px; font-size: 20px; }
+        p { color: #6d4c41; font-size: 13px; margin-bottom: 15px; }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border: 1px solid #d7ccc8;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #6d4c41;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover { background: #5d4037; }
+        .result {
+            margin-top: 15px;
+            text-align: left;
+            font-size: 14px;
+            color: #3e2723;
+            background: #efebe9;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Km to Snack Converter</h2>
+        <p>Calculate how many pizza slices & espresso shots you burn walking!</p>
+        
+        <input type="number" id="distance" placeholder="Enter kilometers (km)" step="any">
+        <button onclick="convert()">Calculate</button>
+
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        function convert() {
+            let km = parseFloat(document.getElementById('distance').value);
+            let res = document.getElementById('result');
+
+            if (isNaN(km) || km <= 0) {
+                res.style.display = "block";
+                res.innerHTML = "Please enter a valid number.";
+                return;
+            }
+
+            let cal = km * 65;
+            let pizza = (cal / 280).toFixed(1);
+            let espresso = Math.round(cal / 5);
+
+            res.style.display = "block";
+            res.innerHTML = `<strong>${km} km</strong> burns ~<strong>${cal} kcal</strong><br><br>` +
+                            `🍕 <strong>${pizza}</strong> slices of pizza<br>` +
+                            `☕ <strong>${espresso}</strong> shots of espresso`;
+        }
+    </script>
+
+</body>
+</html>
