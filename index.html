@@ -4,10 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Resume | Student Profile</title>
-    <link rel="stylesheet" href="resumedesign.css">
-    <!-- PWA Manifest Link -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#3e2723">
+    <link rel="stylesheet" href="resumedesign.css">
 </head>
 <body>
 
@@ -23,10 +22,9 @@
         <a href="unit_converter.html">Unit Converter</a>
         <a href="money_change.html">Money Splitter</a>
         <a href="distance.html">KBU Distance</a>
-        <!-- Install App Button -->
-        <button id="installBtn" style="display:none; background:#8d6e63; color:white; border:none; padding:6px 12px; border-radius:4px; font-weight:bold; cursor:pointer;">
-            📲 Install App
-        </button>
+        <a href="drag.html">Drag & Drop</a>
+        <a href="member.html">Member List</a>
+        <button id="installBtn">📲 Install App</button>
     </nav>
 
     <div class="container">
@@ -57,7 +55,7 @@
         <div class="section">
             <h2>Projects</h2>
             <ul>
-                <li><strong>Web Utilities App:</strong> Created interactive Web HTML/JS pages (Grade Calculator, Unit Converter, Distance Calculation).</li>
+                <li><strong>Web Utilities App:</strong> Created interactive Web HTML/JS pages (Grade Calculator, Unit Converter, Distance Calculation, Drag & Drop, LocalStorage Member Directory).</li>
             </ul>
         </div>
     </div>
@@ -66,16 +64,13 @@
         <p>&copy; 2026 Student Web Assignment</p>
     </footer>
 
-    <!-- PWA Service Worker & Install Script -->
     <script>
-        // Register Service Worker
         if ('serviceWorker' in navigator) {
             navigator.serviceWorker.register('sw.js')
-                .then(() => console.log('Service Worker Registered'))
-                .catch(err => console.log('SW registration failed: ', err));
+                .then(() => console.log('SW Registered'))
+                .catch(err => console.log('SW Failed: ', err));
         }
 
-        // Handle PWA Install Prompt
         let deferredPrompt;
         const installBtn = document.getElementById('installBtn');
 
