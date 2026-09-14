@@ -3,13 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daniel's Webpage</title>
-    <link rel="stylesheet" href="resumedesign.css">
+    <title>Resume | Student Profile</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- PWA Manifest Link -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3e2723">
 </head>
 <body>
 
     <header>
-        <h1>Danil Krapivin</h1>
+        <h1>Student Profile</h1>
         <p>Student ID: 240702404475</p>
     </header>
 
@@ -20,6 +23,10 @@
         <a href="unit_converter.html">Unit Converter</a>
         <a href="money_change.html">Money Splitter</a>
         <a href="distance.html">KBU Distance</a>
+        <!-- Install App Button -->
+        <button id="installBtn" style="display:none; background:#8d6e63; color:white; border:none; padding:6px 12px; border-radius:4px; font-weight:bold; cursor:pointer;">
+            📲 Install App
+        </button>
     </nav>
 
     <div class="container">
@@ -34,7 +41,7 @@
             <h2>Education</h2>
             <ul>
                 <li><strong>Kasem Bundit University</strong> — B.Sc. Information Technology (2024 - Present)</li>
-                <li><strong>High School</strong> — Science & Math Program (2009 - 2020)</li>
+                <li><strong>High School</strong> — Science & Math Program (2021 - 2024)</li>
             </ul>
         </div>
 
@@ -59,5 +66,35 @@
         <p>&copy; 2026 Student Web Assignment</p>
     </footer>
 
+    <!-- PWA Service Worker & Install Script -->
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('Service Worker Registered'))
+                .catch(err => console.log('SW registration failed: ', err));
+        }
+
+        // Handle PWA Install Prompt
+        let deferredPrompt;
+        const installBtn = document.getElementById('installBtn');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installBtn.style.display = 'inline-block';
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    installBtn.style.display = 'none';
+                }
+                deferredPrompt = null;
+            }
+        });
+    </script>
 </body>
 </html>
