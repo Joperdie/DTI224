@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member List LocalStorage</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f4ef;
+            color: #2c1e16;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(62, 39, 35, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #3e2723;
+            margin-top: 0;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #d7ccc8;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-add {
+            background-color: #5d4037;
+            color: white;
+        }
+
+        .btn-add:hover {
+            background-color: #3e2723;
+        }
+
+        .btn-remove {
+            background-color: #a73a3a;
+            color: white;
+        }
+
+        .btn-remove:hover {
+            background-color: #832727;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 200px;
+            overflow-y: auto;
+            text-align: left;
+            border: 1px solid #e8e0d5;
+            border-radius: 4px;
+        }
+
+        li {
+            padding: 10px 14px;
+            border-bottom: 1px solid #efebe9;
+            background-color: #fdfcfb;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        li:last-child {
+            border-bottom: none;
+        }
+
+        .empty-msg {
+            padding: 15px;
+            color: #8d6e63;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Member Directory</h2>
+        
+        <input type="text" id="memberName" placeholder="Enter member name...">
+
+        <div class="btn-group">
+            <button class="btn-add" onclick="AddMember()">Add Member</button>
+            <button class="btn-remove" onclick="RemoveMember()">Remove Member</button>
+        </div>
+
+        <ul id="memberList"></ul>
+    </div>
+
+    <script>
+        // 1. Function to Display the Member List
+        function DisplayMemberList() {
+            const listElement = document.getElementById("memberList");
+            listElement.innerHTML = "";
+
+            // Get array from local storage (or empty list if null)
+            let members = JSON.parse(localStorage.getItem("members")) || [];
+
+            if (members.length === 0) {
+                listElement.innerHTML = "<div class='empty-msg'>No members in list.</div>";
+                return;
+            }
+
+            members.forEach((member, index) => {
+                let li = document.createElement("li");
+                li.innerHTML = `<span><strong>#${index + 1}</strong> ${member}</span>`;
+                listElement.appendChild(li);
+            });
+        }
+
+        // 2. Function to Add Member
+        function AddMember() {
+            const input = document.getElementById("memberName");
+            const name = input.value.trim();
+
+            if (name === "") {
+                alert("Please type a name first.");
+                return;
+            }
+
+            let members = JSON.parse(localStorage.getItem("members")) || [];
+            members.push(name);
+            localStorage.setItem("members", JSON.stringify(members));
+
+            input.value = ""; // Clear input
+            DisplayMemberList(); // Refresh view
+        }
+
+        // 3. Function to Remove Member
+        function RemoveMember() {
+            const input = document.getElementById("memberName");
+            const name = input.value.trim();
+
+            let members = JSON.parse(localStorage.getItem("members")) || [];
+
+            if (members.length === 0) {
+                alert("The list is already empty.");
+                return;
+            }
+
+            if (name === "") {
+                // If input is blank, remove the last item
+                members.pop();
+            } else {
+                // Otherwise find and remove the matching name
+                const index = members.indexOf(name);
+                if (index > -1) {
+                    members.splice(index, 1);
+                } else {
+                    alert("Member not found in list.");
+                    return;
+                }
+            }
+
+            localStorage.setItem("members", JSON.stringify(members));
+            input.value = "";
+            DisplayMemberList(); // Refresh view
+        }
+
+        // Run automatically when the page loads
+        window.onload = DisplayMemberList;
+    </script>
+
+</body>
+</html>

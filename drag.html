@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag & Drop Assignment</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f7f4ef;
+            color: #2c1e16;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #3e2723;
+        }
+
+        p {
+            color: #6d4c41;
+            font-size: 14px;
+        }
+
+        .drop-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .dropzone {
+            width: 200px;
+            height: 200px;
+            padding: 10px;
+            border: 2px dashed #8d6e63;
+            border-radius: 8px;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(62, 39, 35, 0.08);
+        }
+
+        img {
+            cursor: grab;
+            border-radius: 6px;
+        }
+    </style>
+    <script>
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+
+        function drop(ev) {
+            ev.preventDefault();
+            var data = ev.dataTransfer.getData("text");
+            var draggedElement = document.getElementById(data);
+
+            // If dropped on the dropzone directly
+            if (ev.target.classList.contains("dropzone")) {
+                ev.target.appendChild(draggedElement);
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <h2>HTML5 Drag and Drop</h2>
+    <p>Drag the image into the box, and drag it back out!</p>
+
+    <div class="drop-container">
+        <!-- Box 1 (Original Home) -->
+        <div id="box1" class="dropzone" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <img id="drag1" src="https://picsum.photos/160/160" draggable="true" ondragstart="drag(event)" alt="Draggable Item" width="160" height="160">
+        </div>
+
+        <!-- Box 2 (Target Box) -->
+        <div id="box2" class="dropzone" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+    </div>
+
+</body>
+</html>
